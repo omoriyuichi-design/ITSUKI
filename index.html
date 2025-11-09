@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クレヨンしんちゃん 激ムズクイズ（20問）</title>
+<style>
+  body {
+    font-family: "Hiragino Maru Gothic ProN", sans-serif;
+    background-color: #fff0f5;
+    color: #333;
+    text-align: center;
+    padding: 30px;
+  }
+  h1 {
+    color: #e60033;
+  }
+  .quiz-container {
+    background: #fff;
+    border: 3px solid #ff3366;
+    border-radius: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 550px;
+    margin: auto;
+    box-shadow: 0px 0px 10px #ff99aa;
+  }
+  button {
+    background-color: #ff6699;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    margin-top: 15px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #ff3366;
+  }
+  .result {
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 20px;
+  }
+</style>
+</head>
+<body>
+  <h1>🖍 クレヨンしんちゃん 激ムズクイズ（全20問）🖍</h1>
+  <div class="quiz-container">
+    <div id="quiz"></div>
+    <button id="nextBtn">次の問題へ</button>
+    <div class="result" id="result"></div>
+  </div>
+
+<script>
+const quizData = [
+  { question: "しんのすけの通う幼稚園の園長先生の本名は？",
+    choices: ["園長ひでのり", "高倉文太", "吉永としお", "園長まさひろ"], answer: 1 },
+  { question: "ひろしの出身地・秋田県大曲市の実家の名前は？",
+    choices: ["野原旅館", "野原酒店", "野原商店", "野原大工店"], answer: 2 },
+  { question: "しんのすけの誕生日は？",
+    choices: ["5月3日", "5月5日", "4月20日", "7月7日"], answer: 1 },
+  { question: "シロがしんのすけの家に来たきっかけは？",
+    choices: ["みさえが拾った", "ひろしの会社の同僚からもらった", "しんのすけが拾った", "風間くんの家から逃げてきた"], answer: 2 },
+  { question: "風間くんの下の名前は？",
+    choices: ["としゆき", "ともひろ", "けん", "ゆうじ"], answer: 0 },
+  { question: "ボーちゃんの本名は？",
+    choices: ["防波堤タロウ", "ぼうだいしょう", "井川棒太郎", "井川棒造"], answer: 3 },
+  { question: "ネネちゃんの持っているウサギのぬいぐるみの名前は？",
+    choices: ["ピョンちゃん", "うさぴょん", "ぬい子", "ラビたん"], answer: 0 },
+  { question: "ひまわりの好きなものは？",
+    choices: ["宝石・イケメン", "お菓子", "チョコビ", "犬"], answer: 0 },
+  { question: "みさえの旧姓は？",
+    choices: ["小山", "小川", "小原", "小田"], answer: 2 },
+  { question: "ひろしの年齢は？（アニメ初期設定）",
+    choices: ["30歳", "31歳", "32歳", "33歳"], answer: 1 },
+  { question: "みさえの年齢は？（アニメ初期設定）",
+    choices: ["27歳", "28歳", "29歳", "30歳"], answer: 0 },
+  { question: "しんのすけの好きなテレビ番組は？",
+    choices: ["アクション仮面", "カンタム・ロボ", "戦え！ヒーローズ", "オトナ帝国TV"], answer: 0 },
+  { question: "アクション仮面の本名は？",
+    choices: ["郷剛太郎", "剛田剛", "立花健", "森山タケル"], answer: 0 },
+  { question: "カンタム・ロボの必殺技は？",
+    choices: ["カンタムビーム", "カンタムパンチ", "カンタムバスター", "カンタムハリケーン"], answer: 0 },
+  { question: "しんのすけの好きなアイドル・ななこの苗字は？",
+    choices: ["大原", "小山", "小山田", "大木"], answer: 0 },
+  { question: "映画『嵐を呼ぶ モーレツ！オトナ帝国の逆襲』でのキーパーソンは？",
+    choices: ["ケンとチャコ", "博士と助手", "園長先生", "マサオくん"], answer: 0 },
+  { question: "映画『爆発！温泉わくわく大決戦』でシロが変身する姿は？",
+    choices: ["スーパーシロ", "温泉シロ", "メカシロ", "白戦士シロ"], answer: 0 },
+  { question: "しんのすけの身長（公式設定）は？",
+    choices: ["90cm", "100cm", "105cm", "110cm"], answer: 1 },
+  { question: "野原家が住んでいるのはどこの町？",
+    choices: ["春日部市", "さいたま市", "所沢市", "越谷市"], answer: 0 },
+  { question: "映画『ブリブリ王国の秘宝』で登場するブリブリ王国の王子の名前は？",
+    choices: ["スンノケシ王子", "プリンス・ブリブリ", "チャマ王子", "チョコビ王子"], answer: 0 }
+];
+
+let currentQuiz = 0;
+let score = 0;
+
+const quizEl = document.getElementById("quiz");
+const nextBtn = document.getElementById("nextBtn");
+const resultEl = document.getElementById("result");
+
+function loadQuiz() {
+  const currentData = quizData[currentQuiz];
+  quizEl.innerHTML = `
+    <h2>第${currentQuiz + 1}問：${currentData.question}</h2>
+    ${currentData.choices.map((choice, i) =>
+      `<label><input type="radio" name="answer" value="${i}"> ${choice}</label><br>`
+    ).join("")}
+  `;
+  resultEl.textContent = "";
+}
+
+nextBtn.addEventListener("click", () => {
+  const selected = document.querySelector('input[name="answer"]:checked');
+  if (!selected) {
+    alert("答えを選んでね！");
+    return;
+  }
+
+  if (parseInt(selected.value) === quizData[currentQuiz].answer) {
+    score++;
+    resultEl.textContent = "⭕ 正解！やるじゃないかカスカベ防衛隊！";
+    resultEl.style.color = "green";
+  } else {
+    resultEl.textContent = "❌ 不正解！オラより勉強し直すゾ〜！";
+    resultEl.style.color = "red";
+  }
+
+  currentQuiz++;
+  setTimeout(() => {
+    if (currentQuiz < quizData.length) {
+      loadQuiz();
+    } else {
+      showResult();
+    }
+  }, 1000);
+});
+
+function showResult() {
+  let msg = "";
+  if (score === 20) msg = "💯しんちゃん博士認定！完璧だゾ！";
+  else if (score >= 15) msg = "✨超優秀！ひろしも鼻が高いゾ〜！";
+  else if (score >= 10) msg = "なかなかやるゾ！ネネちゃん級だな！";
+  else msg = "う〜ん、まだまだチョコビが足りないゾ！";
+
+  quizEl.innerHTML = `
+    <h2>クイズ終了〜！</h2>
+    <p>あなたの正解数は <strong>${score} / ${quizData.length}</strong> です！</p>
+    <p>${msg}</p>
+  `;
+  nextBtn.style.display = "none";
+}
+
+loadQuiz();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
